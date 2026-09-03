@@ -1,0 +1,185 @@
+.container {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+*{
+    margin: 0px;
+    padding: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+#moon-wrap {   
+    padding-bottom: 20%;
+    background: #10101f;
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#sun-wrap::before,
+#moon-wrap::before{
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+    rgba(220,210,100,0.18) 0%,
+    rgba(200, 190, 150, 0.08) 50%,
+    transparent 70%);
+
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%, 
+    
+    100%{
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50%{
+        transform: scale(1.15);
+        opacity: 0.6;
+    }
+    
+}
+
+.moon {
+    position: relative;
+    width: 320px;
+    height: 320px;
+    object-fit: contain;
+  
+    animation: glowPulse 5s ease-in-out infinite, spin 80s linear infinite;  
+}
+
+@keyframes glowPulse {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 18px 
+        rgba(255, 245, 200, 0.45))
+        drop-shadow(0 0 50px rgba(255, 235, 180, 0.18))
+        drop-shadow(0 0 90px rgba(255, 220, 150, 0.08))
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 245, 200, 0.65))
+        drop-shadow(0 0 70px rgba(255, 235, 180, 0.28))
+        drop-shadow(0 0 120px rgba(255, 220, 150, 0.14))
+    }
+}
+
+@keyframes spin {
+    from{
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+    
+}
+
+
+/* star */
+
+.star {
+    position: fixed;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+    
+}
+
+@keyframes twinkle {
+    0%, 100%
+    {
+        opacity: var(--o);
+    }
+
+    50% {
+        opacity: 0;
+    }    
+}
+
+/* shooting star */
+
+.shoot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 120px;
+    height: 1.5px;
+    border-radius: 50%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0),
+    #fff 60%, rgba(255, 255, 255, 0.6));
+    transform-origin: left center;
+    pointer-events: none;
+    animation: shoot 0.7s ease-out forwards;
+}
+
+@keyframes shoot{
+    0%{
+        opacity: 1;
+        transform: rotate(var(--angle)) translateX(0) scale(0.3);
+    }
+
+    60%{
+        opacity: 1;
+        transform: rotate(var(--angle)) translateX(300px) scale(1);
+    }
+
+    100%{
+        opacity: 0;
+        transform: rotate(var(--angle)) translateX(500px) scale(0.5);   
+    }
+}
+
+/* sun */
+
+#sun-wrap {
+    padding-bottom: 20%;
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff;
+}
+
+.sun {
+    position: relative;
+    width: 390px;
+    height: 390px;
+    object-fit: contain;
+
+    animation: glowPulseSun 5s ease-in-out infinite, spin 80s linear infinite;  
+}
+
+@keyframes glowPulseSun {
+    0%,
+    100% {
+        filter: drop-shadow(0 0 18px 
+        rgb(210, 168, 60))
+        drop-shadow(0 0 50px rgb(226, 178, 68))
+        drop-shadow(0 0 90px rgba(239, 138, 44, 0.797))
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(244, 240, 228, 0.758))
+        drop-shadow(0 0 70px rgba(208, 193, 163, 0.59))
+        drop-shadow(0 0 120px rgb(222, 212, 186))
+    }
+}
