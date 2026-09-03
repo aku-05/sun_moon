@@ -18,7 +18,7 @@ body {
 }
 
 #moon-wrap {   
-    padding-bottom: 20%;
+    padding-bottom: 15%;
     background: #10101f;
     flex: 1;
     position: relative;
@@ -59,8 +59,8 @@ body {
 
 .moon {
     position: relative;
-    width: 320px;
-    height: 320px;
+    width: 450px;
+    height: 450px;
     object-fit: contain;
   
     animation: glowPulse 5s ease-in-out infinite, spin 80s linear infinite;  
@@ -92,6 +92,15 @@ body {
     
 }
 
+/* characters */
+
+.liefeng,
+.yuquan{
+    position: absolute;
+    bottom: 0;
+    width: 900px;
+    object-fit: contain;
+}
 
 /* star */
 
@@ -150,7 +159,7 @@ body {
 /* sun */
 
 #sun-wrap {
-    padding-bottom: 20%;
+    padding-bottom: 15%;
     flex: 1;
     position: relative;
     display: flex;
@@ -161,8 +170,8 @@ body {
 
 .sun {
     position: relative;
-    width: 390px;
-    height: 390px;
+    width: 560px;
+    height: 560px;
     object-fit: contain;
 
     animation: glowPulseSun 5s ease-in-out infinite, spin 80s linear infinite;  
