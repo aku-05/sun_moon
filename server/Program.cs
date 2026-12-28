@@ -1,3 +1,5 @@
+using SunMoon.Api.Services;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Render gives the port in an environment variable
@@ -8,6 +10,8 @@ if (!string.IsNullOrEmpty(port))
 }
 
 builder.Services.AddControllers();
+builder.Services.AddSingleton<SunCalculator>();
+builder.Services.AddSingleton<MoonCalculator>();
 
 var app = builder.Build();
 
