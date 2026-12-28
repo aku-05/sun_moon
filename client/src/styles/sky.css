@@ -1,0 +1,220 @@
+.scene {
+    position: relative;
+    height: 62vh;
+    min-height: 380px;
+    overflow: hidden;
+    background: #10101f;
+}
+
+.sky-color {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+.sky-night {
+    background: linear-gradient(#0b0b18, #1c1d3a);
+}
+
+.sky-twilight {
+    background: linear-gradient(#27264f 10%, #7d4a76 55%, #e88e5a);
+}
+
+.sky-day {
+    background: linear-gradient(#5aa7dc, #d6ecf6);
+}
+
+.night .sky-night,
+.twilight .sky-twilight,
+.day .sky-day {
+    opacity: 1;
+}
+
+/* star */
+
+.stars {
+    position: absolute;
+    inset: 0 0 20%;
+    transition: opacity 0.8s ease;
+}
+
+.twilight .stars {
+    opacity: 0.4;
+}
+
+.day .stars {
+    opacity: 0;
+}
+
+.star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--d) ease-in-out infinite;
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: var(--o);
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* shooting star */
+
+.shoot {
+    position: absolute;
+    width: 120px;
+    height: 1.5px;
+    border-radius: 50%;
+    background: linear-gradient(to right, rgba(255, 255, 255, 0),
+    #fff 60%, rgba(255, 255, 255, 0.6));
+    transform-origin: left center;
+    pointer-events: none;
+    animation: shoot 0.7s ease-out forwards;
+}
+
+@keyframes shoot {
+    0% {
+        opacity: 1;
+        transform: rotate(var(--angle)) translateX(0) scale(0.3);
+    }
+
+    60% {
+        opacity: 1;
+        transform: rotate(var(--angle)) translateX(300px) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: rotate(var(--angle)) translateX(500px) scale(0.5);
+    }
+}
+
+/* sun */
+
+.sun {
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    margin: -130px 0 0 -130px;
+}
+
+.sun::before {
+    content: '';
+    position: absolute;
+    inset: -30%;
+    border-radius: 50%;
+    background: radial-gradient(circle,
+    rgba(255, 214, 120, 0.55) 0%,
+    rgba(255, 200, 110, 0.18) 50%,
+    transparent 70%);
+    animation: breathe 4s ease-in-out infinite;
+}
+
+.sun img {
+    position: relative;
+    width: 100%;
+    animation: spin 80s linear infinite;
+}
+
+@keyframes breathe {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    50% {
+        transform: scale(1.15);
+        opacity: 0.6;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* moon */
+
+.moon {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    animation: glowPulse 5s ease-in-out infinite;
+}
+
+.night .moon {
+    opacity: 1;
+}
+
+.moon svg {
+    display: block;
+    width: min(300px, 38vh);
+    height: auto;
+}
+
+.moon-shadow {
+    fill: #0d0d1c;
+    fill-opacity: 0.93;
+}
+
+@keyframes glowPulse {
+    0%, 100% {
+        filter: drop-shadow(0 0 18px rgba(255, 245, 200, 0.35))
+        drop-shadow(0 0 50px rgba(255, 235, 180, 0.18));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 25px rgba(255, 245, 200, 0.5))
+        drop-shadow(0 0 70px rgba(255, 235, 180, 0.28));
+    }
+}
+
+/* hills */
+
+.hills {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 24%;
+}
+
+.hill-back {
+    fill: #1b1c36;
+}
+
+.hill-front {
+    fill: #10101f;
+}
+
+/* people who turned off animations */
+@media (prefers-reduced-motion: reduce) {
+    .star,
+    .sun::before,
+    .sun img,
+    .moon {
+        animation: none;
+    }
+
+    .star {
+        opacity: var(--o);
+    }
+
+    .shoot {
+        display: none;
+    }
+}
